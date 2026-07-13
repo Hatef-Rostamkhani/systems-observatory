@@ -1,0 +1,236 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 76% 42%, rgb(42 67 89 / 16%), transparent 34%),
+    radial-gradient(circle at 58% 64%, rgb(92 55 125 / 10%), transparent 38%);
+}
+
+.visualLayer,
+.fallbackLayer,
+.fallback,
+.canvas {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.visualLayer {
+  overflow: hidden;
+}
+
+.canvas {
+  opacity: 1;
+  animation: observatory-fade-in 700ms ease-out both;
+}
+
+.fallbackLayer {
+  opacity: 1;
+  transition: opacity 600ms ease;
+}
+
+.fallbackLayerHidden {
+  opacity: 0;
+}
+
+.fallback {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 62% 47%, rgb(43 72 98 / 13%), transparent 32%),
+    linear-gradient(110deg, transparent 20%, rgb(9 13 19 / 5%) 76%);
+}
+
+.fallback::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-image: linear-gradient(rgb(255 255 255 / 1.6%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 1.6%) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at 64% 48%, black, transparent 62%);
+  opacity: 0.2;
+}
+
+.fallbackSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.78;
+  filter: drop-shadow(0 0 13px rgb(91 192 255 / 8%));
+}
+
+.fallbackNetwork {
+  transform-origin: 720px 392px;
+}
+
+.fallbackNode,
+.fallbackCore {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.fallbackAnimated .fallbackNetwork {
+  animation: observatory-drift 18s ease-in-out infinite alternate;
+}
+
+.fallbackAnimated .fallbackNode {
+  animation: observatory-node-pulse 4.5s ease-in-out infinite;
+}
+
+.fallbackAnimated .fallbackCore {
+  animation: observatory-core-pulse 3.2s ease-in-out infinite;
+}
+
+.effectsToggle {
+  position: fixed;
+  top: 1.25rem;
+  right: calc(var(--page-gutter) + 12.5rem);
+  bottom: auto;
+  z-index: 95;
+  display: inline-flex;
+  gap: 0.48rem;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.78rem;
+  color: #d6e0ec;
+  font: 600 0.875rem/1.4 var(--font-inter), system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  background: rgb(11 16 23 / 72%);
+  border: 1px solid rgb(144 174 203 / 20%);
+  border-radius: 999px;
+  box-shadow: 0 10px 34px rgb(0 0 0 / 24%);
+  backdrop-filter: blur(12px);
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.effectsToggle:hover:not(:disabled) {
+  color: #fff;
+  background: rgb(18 26 36 / 88%);
+  border-color: rgb(102 201 255 / 38%);
+}
+
+.effectsToggle:focus-visible {
+  outline: 2px solid #72d5ff;
+  outline-offset: 3px;
+}
+
+.effectsToggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.effectsIndicator {
+  width: 0.42rem;
+  height: 0.42rem;
+  background: #6c7783;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgb(108 119 131 / 10%);
+}
+
+.effectsIndicatorActive {
+  background: #6fd8ff;
+  box-shadow:
+    0 0 0 3px rgb(111 216 255 / 11%),
+    0 0 10px rgb(111 216 255 / 52%);
+}
+
+.effectsValue {
+  color: #95a3b5;
+}
+
+.paused * {
+  animation-play-state: paused !important;
+}
+
+@keyframes observatory-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes observatory-drift {
+  from {
+    transform: translate3d(-7px, 4px, 0) rotate(-0.7deg);
+  }
+
+  to {
+    transform: translate3d(9px, -5px, 0) rotate(0.8deg);
+  }
+}
+
+@keyframes observatory-node-pulse {
+  0%,
+  100% {
+    opacity: 0.58;
+    transform: scale(0.88);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes observatory-core-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.82);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+@media (max-width: 720px) {
+  .fallbackSvg {
+    width: 138%;
+    margin-left: -31%;
+    opacity: 0.58;
+  }
+
+  .fallback::after {
+    background-size: 48px 48px;
+  }
+
+  .effectsToggle {
+    top: calc(var(--header-height) + 0.75rem);
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: auto;
+    min-height: 2.75rem;
+  }
+}
+
+[dir="rtl"] .effectsToggle {
+  font-family: var(--font-vazirmatn), sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas,
+  .fallbackNetwork,
+  .fallbackNode,
+  .fallbackCore {
+    animation: none !important;
+  }
+
+  .fallbackLayer,
+  .effectsToggle {
+    transition: none;
+  }
+}

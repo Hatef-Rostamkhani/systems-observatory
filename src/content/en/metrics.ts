@@ -1,0 +1,62 @@
+import type { Metric } from "../types";
+
+export const metrics: readonly Metric[] = [
+  {
+    id: "behravan-cloud-cost",
+    value: "40%",
+    label: "lower Fargate costs",
+    context: "Behravan.ai AWS compute costs reduced through cloud architecture and cost controls.",
+    category: "cloud-economics",
+    featured: true,
+  },
+  {
+    id: "behravan-release-time",
+    value: "2h → 15m",
+    label: "release time",
+    context: "Behravan.ai releases accelerated with automated tests and zero-downtime delivery patterns.",
+    category: "delivery",
+    featured: true,
+  },
+  {
+    id: "capital-markets-users",
+    value: "2M+",
+    label: "users across the capital-markets portfolio",
+    context: "Four capital-markets platforms serving users across 8+ brokerages.",
+    qualifier: "This figure applies to the broader four-platform portfolio; it is not a TSETAB daily-active-user metric.",
+    category: "platform-scale",
+    featured: true,
+  },
+  {
+    id: "tsetab-infrastructure",
+    value: ">1 TB / 100 GB",
+    label: "storage and memory requirements removed",
+    context: "Legacy Windows applications and data workloads migrated to containerized Linux services.",
+    category: "efficiency",
+    featured: true,
+  },
+  {
+    id: "quickhands-cloud-cost",
+    value: "30%",
+    label: "lower Fargate costs",
+    context: "QuickHands AWS compute costs reduced through cloud architecture and cost controls.",
+    category: "cloud-economics",
+    featured: false,
+  },
+  {
+    id: "brokerage-reach",
+    value: "8+",
+    label: "brokerages served",
+    context: "Reach of the broader four-platform capital-markets portfolio.",
+    category: "platform-scale",
+    featured: false,
+  },
+  {
+    id: "baham-reported-scale",
+    value: "30K / 2M",
+    label: "concurrent users / daily active users",
+    context: "Scale reported for the Baham social platform supported by the high-availability and recovery design.",
+    qualifier: "Reported platform figures from a separate project-based Baham Social Media engagement.",
+    category: "resilience",
+    featured: false,
+  },
+];
