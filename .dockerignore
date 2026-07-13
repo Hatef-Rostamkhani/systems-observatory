@@ -7,7 +7,6 @@ playwright-report
 test-results
 *.log
 *.tsbuildinfo
-
 .npmrc
 *.pem
 *.key
@@ -16,4 +15,3 @@ test-results
 .env
 .env.*
 !.env.example
-/Hatef_Rostamkhani_CTO_Technical_Architect.pdf
