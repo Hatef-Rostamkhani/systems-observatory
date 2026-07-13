@@ -327,15 +327,18 @@ export function ObservatoryStage({
     [onRuntimeError],
   );
 
-  const toggleLabel = reducedMotion
-    ? "Visual effects disabled by reduced motion preference"
-    : saveData
-      ? "Visual effects disabled by data saving preference"
-      : runtimeFailed
-        ? "Retry visual effects"
-        : effectsRequested
-          ? "Disable visual effects"
-          : "Enable visual effects";
+  const webGLUnavailable = environmentReady && !webGLAvailable;
+  const toggleLabel = webGLUnavailable
+    ? "Visual effects unavailable in this browser"
+    : reducedMotion
+      ? "Visual effects disabled by reduced motion preference"
+      : saveData
+        ? "Visual effects disabled by data saving preference"
+        : runtimeFailed
+          ? "Retry visual effects"
+          : effectsRequested
+            ? "Disable visual effects"
+            : "Enable visual effects";
 
   return (
     <>
@@ -398,7 +401,7 @@ export function ObservatoryStage({
           aria-pressed={effectsRequested}
           aria-label={toggleLabel}
           title={
-            !webGLAvailable
+            webGLUnavailable
               ? "WebGL visual effects are unavailable in this browser"
               : toggleLabel
           }

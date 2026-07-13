@@ -14,6 +14,9 @@ test.describe("automated accessibility", () => {
 
 test.describe("keyboard navigation", () => {
   test("skip navigation and effects control work without a pointer", async ({ page }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem("hatef-observatory-effects", "off");
+    });
     await page.goto("/en");
 
     const skipLink = page.getByRole("link", { name: /skip (?:to )?(?:main )?content/i });
@@ -26,14 +29,21 @@ test.describe("keyboard navigation", () => {
     await expect(main).toBeVisible();
     await expect(main).toBeFocused();
 
-    const effectsToggle = page.getByRole("button", { name: /effects|motion/i });
+    const stage = page.locator("[data-observatory-stage]");
+    const effectsToggle = page.getByRole("button", { name: /visual effects/i });
+    await expect(stage).not.toHaveAttribute("data-effects-state", "loading");
+    await expect(effectsToggle).toHaveAttribute("aria-pressed", "false");
+
+    if (await effectsToggle.isDisabled()) {
+      await expect(effectsToggle).toHaveAccessibleName(/visual effects (?:unavailable|disabled)/i);
+      return;
+    }
+
     await effectsToggle.focus();
     await expect(effectsToggle).toBeFocused();
 
-    const initialState = await effectsToggle.getAttribute("aria-pressed");
-    expect(initialState, "The effects toggle should expose aria-pressed").toMatch(/true|false/);
     await page.keyboard.press("Enter");
-    await expect(effectsToggle).not.toHaveAttribute("aria-pressed", initialState!);
+    await expect(effectsToggle).toHaveAttribute("aria-pressed", "true");
   });
 });
 
@@ -99,5 +109,10 @@ test.describe("motion and graphics fallbacks", () => {
     await expect(page.getByRole("main")).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.locator('a[href^="mailto:"]').first()).toBeVisible();
+
+    const effectsToggle = page.getByRole("button", {
+      name: /visual effects unavailable/i,
+    });
+    await expect(effectsToggle).toBeDisabled();
   });
 });
